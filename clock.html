@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Neomorphic Split Flip Clock with Date</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* تعديل المعادلة قليلاً لتستوعب الحاوية الجديدة بأمان */
+            --unit: min(0.2vw, 0.45vh); 
+        }
+
+        body {
+            background-color: transparent; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100dvh;
+            width: 100vw;
+            margin: 0;
+            overflow: hidden; 
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            user-select: none;
+        }
+
+        /* ===================== */
+        /* ✅ MATCHED EXACT PLAYER CONTAINER */
+        /* ===================== */
+        .widget-container {
+            /* background-color: rgba(255, 255, 255, 0.02);  */
+            backdrop-filter: blur(calc(var(--unit) * 15)); 
+            -webkit-backdrop-filter: blur(calc(var(--unit) * 15)); 
+            
+            padding: calc(var(--unit) * 30);
+            border-radius: calc(var(--unit) * 15);
+            
+            /* ظل نيمورفيزم ناعم يطابق البلاير */
+            /* box-shadow: 0 calc(var(--unit) * 10) calc(var(--unit) * 25) rgba(0,0,0,0.4), 
+                        inset 0 calc(var(--unit) * 1) calc(var(--unit) * 2) rgba(255,255,255,0.06);
+            
+            border: calc(var(--unit) * 1) solid rgba(255, 255, 255, 0.02);  */
+            
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: calc(var(--unit) * 25); 
+            max-width: 95vw; 
+            box-sizing: border-box;
+        }
+
+        /* حاوية الساعة */
+        .clock-container {
+            display: flex;
+            align-items: center;
+            gap: calc(var(--unit) * 15); 
+        }
+
+        /* حاوية التاريخ */
+        .date-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: calc(var(--unit) * 8); 
+            direction: rtl; 
+            flex-wrap: wrap; 
+        }
+
+        .time-group {
+            display: flex;
+            gap: calc(var(--unit) * 4); 
+        }
+
+        .date-container .time-group {
+            direction: ltr; 
+        }
+
+        /* ===================== */
+        /* ✅ RAISED NEOMORPHIC CARDS */
+        /* ===================== */
+        .flip-card {
+            position: relative;
+            background-color: rgba(255, 255, 255, 0.02); 
+            backdrop-filter: blur(calc(var(--unit) * 5));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #ffffff;
+            font-weight: 900;
+            
+            /* بروز ناعم (إضاءة علوية وظل سفلي) */
+            box-shadow: calc(var(--unit) * 3) calc(var(--unit) * 4) calc(var(--unit) * 10) rgba(0,0,0,0.25),
+                        calc(var(--unit) * -1.5) calc(var(--unit) * -1.5) calc(var(--unit) * 5) rgba(255,255,255,0.04);
+            
+            border: calc(var(--unit) * 1) solid rgba(255, 255, 255, 0.02);
+            perspective: calc(var(--unit) * 800); 
+            text-shadow: 0 calc(var(--unit) * 2) calc(var(--unit) * 5) rgba(0,0,0,0.3);
+        }
+
+        /* مقاسات كروت الساعة والدقائق */
+        .flip-card.large {
+            width: calc(var(--unit) * 65); 
+            height: calc(var(--unit) * 110); 
+            border-radius: calc(var(--unit) * 8); 
+            font-size: calc(var(--unit) * 70); 
+        }
+
+        /* مقاسات كروت الثواني */
+        .flip-card.small {
+            width: calc(var(--unit) * 40); 
+            height: calc(var(--unit) * 70); 
+            border-radius: calc(var(--unit) * 6); 
+            font-size: calc(var(--unit) * 45); 
+        }
+
+        /* مقاسات كروت كلمات التاريخ (أيام وشهور) */
+        .flip-card.date-word {
+            width: auto;
+            min-width: calc(var(--unit) * 45); 
+            padding: 0 calc(var(--unit) * 12); 
+            height: calc(var(--unit) * 48); 
+            border-radius: calc(var(--unit) * 5);
+            font-size: calc(var(--unit) * 20); 
+            color: #e4e4e7; /* لون أهدأ للكلمات */
+            white-space: nowrap; 
+            box-sizing: border-box; 
+            font-family: 'Cairo', sans-serif; 
+        }
+
+        /* مقاسات كروت أرقام التاريخ الفردية */
+        .flip-card.date-digit {
+            width: calc(var(--unit) * 30); 
+            height: calc(var(--unit) * 48); 
+            border-radius: calc(var(--unit) * 4);
+            font-size: calc(var(--unit) * 32); 
+        }
+
+        /* ===================== */
+        /* ✅ SOFTENED SPLIT LINE */
+        /* ===================== */
+        .flip-card::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            /* خط زجاجي داكن وناعم بدلاً من الأسود الحاد */
+            background-color: rgba(0, 0, 0, 0.15); 
+            transform: translateY(-50%);
+            z-index: 10;
+            box-shadow: 0 calc(var(--unit) * 1) calc(var(--unit) * 2) rgba(0,0,0,0.2); 
+        }
+
+        .flip-card.large::after { height: calc(var(--unit) * 4); }
+        .flip-card.small::after,
+        .flip-card.date-word::after,
+        .flip-card.date-digit::after { height: calc(var(--unit) * 2); }
+
+        /* حركة التقليب 3D */
+        @keyframes flip3D {
+            0% { transform: rotateX(90deg); opacity: 0; }
+            40% { transform: rotateX(-20deg); opacity: 1; }
+            70% { transform: rotateX(10deg); }
+            100% { transform: rotateX(0deg); }
+        }
+
+        .flip-card .num {
+            display: inline-block;
+            transform-origin: center;
+        }
+
+        .flip-card.flip .num {
+            animation: flip3D 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .flip-card.small.flip .num,
+        .flip-card.date-word.flip .num,
+        .flip-card.date-digit.flip .num {
+            animation: flip3D 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="widget-container">
+        <div class="clock-container">
+            <div class="time-group">
+                <div class="flip-card large" id="h-tens"><span class="num">0</span></div>
+                <div class="flip-card large" id="h-ones"><span class="num">0</span></div>
+            </div>
+            
+            <div class="time-group">
+                <div class="flip-card large" id="m-tens"><span class="num">0</span></div>
+                <div class="flip-card large" id="m-ones"><span class="num">0</span></div>
+            </div>
+
+            <div class="time-group">
+                <div class="flip-card small" id="s-tens"><span class="num">0</span></div>
+                <div class="flip-card small" id="s-ones"><span class="num">0</span></div>
+            </div>
+        </div>
+
+        <div class="date-container">
+            <div class="flip-card date-word" id="d-dayname"><span class="num">-</span></div>
+            
+            <div class="time-group">
+                <div class="flip-card date-digit" id="d-num-tens"><span class="num">-</span></div>
+                <div class="flip-card date-digit" id="d-num-ones"><span class="num">-</span></div>
+            </div>
+
+            <div class="flip-card date-word" id="d-month"><span class="num">-</span></div>
+            
+            <div class="time-group">
+                <div class="flip-card date-digit" id="d-year-1"><span class="num">-</span></div>
+                <div class="flip-card date-digit" id="d-year-2"><span class="num">-</span></div>
+                <div class="flip-card date-digit" id="d-year-3"><span class="num">-</span></div>
+                <div class="flip-card date-digit" id="d-year-4"><span class="num">-</span></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const daysAr = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+        const monthsAr = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+
+        function updateCard(cardId, newValue) {
+            const card = document.getElementById(cardId);
+            const numSpan = card.querySelector('.num');
+            
+            if (numSpan.innerText !== newValue) {
+                card.classList.remove('flip');
+                void card.offsetWidth; 
+                numSpan.innerText = newValue;
+                card.classList.add('flip');
+            }
+        }
+
+        function updateTimeAndDate() {
+            const now = new Date();
+            
+            // تحديث الساعة
+            const h = String(now.getHours()).padStart(2, '0');
+            const m = String(now.getMinutes()).padStart(2, '0');
+            const s = String(now.getSeconds()).padStart(2, '0');
+
+            updateCard('h-tens', h[0]);
+            updateCard('h-ones', h[1]);
+            
+            updateCard('m-tens', m[0]);
+            updateCard('m-ones', m[1]);
+            
+            updateCard('s-tens', s[0]);
+            updateCard('s-ones', s[1]);
+
+            // تحديث التاريخ
+            const dayName = daysAr[now.getDay()];
+            const monthName = monthsAr[now.getMonth()];
+            const dayNum = String(now.getDate()).padStart(2, '0'); 
+            const yearNum = String(now.getFullYear()); 
+
+            // تحديث الكلمات
+            updateCard('d-dayname', dayName);
+            updateCard('d-month', monthName);
+
+            // تحديث أرقام اليوم المنفصلة
+            updateCard('d-num-tens', dayNum[0]);
+            updateCard('d-num-ones', dayNum[1]);
+
+            // تحديث أرقام السنة المنفصلة
+            updateCard('d-year-1', yearNum[0]);
+            updateCard('d-year-2', yearNum[1]);
+            updateCard('d-year-3', yearNum[2]);
+            updateCard('d-year-4', yearNum[3]);
+        }
+
+        setInterval(updateTimeAndDate, 1000);
+        updateTimeAndDate(); 
+    </script>
+
+</body>
+</html>

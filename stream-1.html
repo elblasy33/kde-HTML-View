@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Neomorphic Radio Widget - Matched Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --unit: min(1.5vw, 1vh); 
+        }
+
+        html, body {
+            width: 100%;
+            height: 100dvh;
+            margin: 0;
+            padding: 0;
+            background-color: transparent; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden; 
+            font-family: 'Cairo', sans-serif;
+            user-select: none; 
+        }
+
+        /* ===================== */
+        /* ✅ EXACT PLAYER CONTAINER STYLE */
+        /* ===================== */
+        .widget-container {
+            /* شفافية خفيفة جداً لتشف لون الخلفية بنعومة */
+            background-color: rgba(255, 255, 255, 0.02); 
+            backdrop-filter: blur(calc(var(--unit) * 10)); 
+            -webkit-backdrop-filter: blur(calc(var(--unit) * 10)); 
+            
+            padding: calc(var(--unit) * 5);
+            border-radius: calc(var(--unit) * 4); 
+            
+            /* ظل خارجي نيمورفيزم ناعم ومزدوج */
+            box-shadow: 0 calc(var(--unit) * 2.5) calc(var(--unit) * 6) rgba(0,0,0,0.4), 
+                        inset 0 calc(var(--unit) * 0.2) calc(var(--unit) * 0.5) rgba(255,255,255,0.06);
+            
+            border: calc(var(--unit) * 0.2) solid rgba(255, 255, 255, 0.02); 
+            
+            width: 90vw; 
+            max-width: calc(var(--unit) * 48); 
+            height: auto; 
+            
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===================== */
+        /* ✅ INSET SCREEN (شاشة المطرب الغائرة) */
+        /* ===================== */
+        .display-screen {
+            background-color: rgba(0, 0, 0, 0.12);
+            border-radius: calc(var(--unit) * 2);
+            padding: calc(var(--unit) * 4) calc(var(--unit) * 2);
+            margin-bottom: calc(var(--unit) * 4);
+            border: none;
+            
+            /* ظل داخلي مزدوج للعمق */
+            box-shadow: inset 0 calc(var(--unit) * 1) calc(var(--unit) * 2.5) rgba(0,0,0,0.5),
+                        inset 0 calc(var(--unit) * -0.2) calc(var(--unit) * -0.5) calc(var(--unit) * 0.8) rgba(255,255,255,0.03);
+                        
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            flex-grow: 1; 
+            justify-content: center;
+        }
+
+        .cover-img {
+            width: calc(var(--unit) * 22);
+            height: calc(var(--unit) * 22);
+            border-radius: 50%;
+            border: none; 
+            
+            /* دمج الصورة مع الشاشة بظل ناعم */
+            box-shadow: 0 calc(var(--unit) * 1) calc(var(--unit) * 3) rgba(0,0,0,0.5),
+                        inset 0 calc(var(--unit) * 0.2) calc(var(--unit) * 0.5) rgba(255,255,255,0.1);
+
+            margin-bottom: calc(var(--unit) * 2.5);
+            object-fit: cover;
+            transition: all 0.3s ease;
+        }
+
+        .singer-name {
+            color: #ffffff; 
+            font-size: calc(var(--unit) * 4.5);
+            font-weight: 900;
+            margin: 0 0 calc(var(--unit) * 1) 0;
+            text-shadow: 0 calc(var(--unit) * 0.5) calc(var(--unit) * 1) rgba(0,0,0,0.3);
+        }
+
+        .status-text {
+            color: #ff9f0a;
+            font-size: calc(var(--unit) * 2.8);
+            font-weight: 600;
+            height: calc(var(--unit) * 4);
+            text-shadow: 0 calc(var(--unit) * 0.5) calc(var(--unit) * 1) rgba(0,0,0,0.4);
+        }
+
+        .controls-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: calc(var(--unit) * 2.5);
+            margin-bottom: calc(var(--unit) * 3);
+        }
+
+        /* ===================== */
+        /* ✅ RAISED NEOMORPHIC BUTTONS (أزرار بارزة) */
+        /* ===================== */
+        .key {
+            background-color: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(calc(var(--unit) * 1.5));
+            color: #e4e4e7;
+            border: calc(var(--unit) * 0.2) solid rgba(255,255,255,0.02);
+            border-radius: calc(var(--unit) * 1.5);
+            font-size: calc(var(--unit) * 3);
+            font-weight: 800;
+            font-family: inherit;
+            padding: calc(var(--unit) * 3) 0;
+            cursor: pointer;
+            
+            /* إضاءة من أعلى اليسار، ظل من أسفل اليمين */
+            box-shadow: calc(var(--unit) * 0.8) calc(var(--unit) * 1) calc(var(--unit) * 2.5) rgba(0,0,0,0.25),
+                        calc(var(--unit) * -0.4) calc(var(--unit) * -0.4) calc(var(--unit) * 1.2) rgba(255,255,255,0.04);
+            
+            transition: all 0.2s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* ===================== */
+        /* ✅ PRESSED BUTTONS (الزر النشط المحفور) */
+        /* ===================== */
+        .key:active, .key.active-station, .play-btn.playing {
+            transform: translateY(calc(var(--unit) * 0.5)); 
+            background-color: rgba(0, 0, 0, 0.08);
+            border: calc(var(--unit) * 0.2) solid rgba(0,0,0,0.1);
+            
+            /* ظل داخلي عميق للحفر */
+            box-shadow: inset calc(var(--unit) * 0.8) calc(var(--unit) * 1) calc(var(--unit) * 2) rgba(0,0,0,0.35),
+                        inset calc(var(--unit) * -0.2) calc(var(--unit) * -0.2) calc(var(--unit) * 0.8) rgba(255,255,255,0.02);
+            
+            color: #ff9f0a;
+            text-shadow: 0 0 calc(var(--unit) * 2) rgba(255, 159, 10, 0.4);
+        }
+
+        .play-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            margin-bottom: calc(var(--unit) * 3);
+        }
+
+        .play-btn {
+            color: #ff9f0a; /* لون الأيقونة البرتقالي دائماً */
+            font-size: calc(var(--unit) * 4);
+            padding: calc(var(--unit) * 3.5) 0;
+        }
+
+        /* ===================== */
+        /* ✅ INSET VOLUME CONTROL (شريط الصوت الغائر) */
+        /* ===================== */
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: calc(var(--unit) * 2.5);
+            margin-top: auto;
+            background-color: rgba(0, 0, 0, 0.12);
+            padding: calc(var(--unit) * 2) calc(var(--unit) * 3);
+            border-radius: calc(var(--unit) * 1.5);
+            border: none;
+            
+            /* نفس تأثير شاشة المطرب */
+            box-shadow: inset 0 calc(var(--unit) * 1) calc(var(--unit) * 2.5) rgba(0,0,0,0.5),
+                        inset 0 calc(var(--unit) * -0.2) calc(var(--unit) * -0.5) calc(var(--unit) * 0.8) rgba(255,255,255,0.03);
+        }
+
+        .volume-control i { 
+            color: #888; 
+            font-size: calc(var(--unit) * 2.8); 
+        }
+
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        
+        input[type=range]::-webkit-slider-runnable-track {
+            height: calc(var(--unit) * 0.8);
+            background: rgba(0,0,0,0.2); 
+            border-radius: calc(var(--unit) * 0.4);
+            /* ظل داخلي للمسار */
+            box-shadow: inset 0 calc(var(--unit) * 0.2) calc(var(--unit) * 0.6) rgba(0,0,0,0.5);
+        }
+        
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: calc(var(--unit) * 3.6);
+            width: calc(var(--unit) * 3.6);
+            border-radius: 50%;
+            background: #ff9f0a; 
+            margin-top: calc(var(--unit) * -1.4);
+            cursor: pointer;
+            /* بروز ناعم للزر البرتقالي */
+            box-shadow: 0 calc(var(--unit) * 0.5) calc(var(--unit) * 1.5) rgba(0,0,0,0.4),
+                        inset 0 calc(var(--unit) * 0.2) calc(var(--unit) * 0.5) rgba(255,255,255,0.2);
+        }
+    </style>
+</head>
+<body>
+
+<div class="widget-container">
+    <div class="display-screen">
+        <img id="displayImage" class="cover-img" src="https://ui-avatars.com/api/?name=راديو&background=111&color=ff9f0a&size=200">
+        <div class="singer-name" id="displayName">راديو الطرب</div>
+        <div class="status-text" id="statusText">جاهز للاستماع</div>
+    </div>
+
+    <div class="controls-grid">
+        <button class="key" onclick="playStation(0)">أم كلثوم</button>
+        <button class="key" onclick="playStation(1)">حليم</button>
+        <button class="key" onclick="playStation(2)">فيروز</button>
+    </div>
+
+    <div class="play-row">
+        <button class="key play-btn" id="playBtn" onclick="togglePlay()">
+            <i class="fas fa-play" id="playIcon"></i>
+        </button>
+    </div>
+
+    <div class="volume-control">
+        <i class="fas fa-volume-off"></i>
+        <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.7">
+        <i class="fas fa-volume-up"></i>
+    </div>
+
+    <audio id="audioStream"></audio>
+</div>
+
+<script>
+const stations = [
+{ name: "أم كلثوم", url: "https://stream.zeno.fm/zsgrfxg71s8uv", img: "https://i1.sndcdn.com/artworks-000114860726-eo2dbj-t240x240.jpg" },
+{ name: "عبد الحليم حافظ", url: "https://stream.zeno.fm/8a4eqkd0pnhvv", img: "https://i1.sndcdn.com/artworks-000266279126-c9fo1c-t500x500.jpg" },
+{ name: "فيروز", url: "https://stream.zeno.fm/9vrahqqfuuhvv", img: "https://i1.sndcdn.com/artworks-000032913719-c9a7jo-t500x500.jpg" }
+];
+
+const audio = document.getElementById('audioStream');
+const playIcon = document.getElementById('playIcon');
+const playBtn = document.getElementById('playBtn');
+const volumeSlider = document.getElementById('volumeSlider');
+let currentIndex = -1;
+
+audio.volume = volumeSlider.value;
+
+function playStation(index) {
+    currentIndex = index;
+    document.getElementById('displayName').innerText = stations[index].name;
+    document.getElementById('displayImage').src = stations[index].img;
+    document.getElementById('statusText').innerText = "جاري الاتصال...";
+    audio.src = stations[index].url;
+    audio.play();
+}
+
+function togglePlay() {
+    if (currentIndex === -1) return playStation(0);
+    audio.paused ? audio.play() : audio.pause();
+}
+
+volumeSlider.addEventListener('input', e => audio.volume = e.target.value);
+
+audio.addEventListener('playing', () => {
+    playIcon.className = "fas fa-pause";
+    playBtn.classList.add('playing');
+    document.getElementById('statusText').innerText = "يعمل الآن";
+});
+
+audio.addEventListener('pause', () => {
+    playIcon.className = "fas fa-play";
+    playBtn.classList.remove('playing');
+    document.getElementById('statusText').innerText = "متوقف";
+});
+</script>
+
+</body>
+</html>

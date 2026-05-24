@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Neomorphic Calculator - Matched Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* نفس المعادلة لضمان الثبات في بيئة بلازما */
+            --unit: min(0.28vw, 0.25vh); 
+        }
+
+        body {
+            background-color: transparent; 
+            margin: 0;
+            padding: 0; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh; 
+            width: 100vw;   
+            font-family: 'Cairo', sans-serif;
+            user-select: none; 
+            overflow: hidden; 
+        }
+
+        /* ===================== */
+        /* ✅ MATCHED EXACT PLAYER CONTAINER */
+        /* ===================== */
+        .calculator {
+            background-color: rgba(255, 255, 255, 0.02); 
+            backdrop-filter: blur(calc(var(--unit) * 15)); 
+            -webkit-backdrop-filter: blur(calc(var(--unit) * 15)); 
+            
+            padding: calc(var(--unit) * 25);
+            border-radius: calc(var(--unit) * 15);
+            
+            /* ظل نيمورفيزم ناعم يطابق البلاير */
+            box-shadow: 0 calc(var(--unit) * 10) calc(var(--unit) * 25) rgba(0,0,0,0.4), 
+                        inset 0 calc(var(--unit) * 1) calc(var(--unit) * 2) rgba(255,255,255,0.06);
+            
+            border: calc(var(--unit) * 1) solid rgba(255, 255, 255, 0.02); 
+            
+            width: calc(var(--unit) * 320); 
+            height: auto; 
+            box-sizing: border-box;
+            perspective: calc(var(--unit) * 800); 
+        }
+
+        /* ===================== */
+        /* ✅ INSET SCREEN (شاشة غائرة) */
+        /* ===================== */
+        .display {
+            background-color: rgba(0, 0, 0, 0.12);
+            color: #ffffff;
+            font-size: calc(var(--unit) * 35);
+            font-weight: 600;
+            text-align: right;
+            padding: calc(var(--unit) * 20);
+            border-radius: calc(var(--unit) * 10);
+            margin-bottom: calc(var(--unit) * 25);
+            border: none; 
+            
+            /* ظل داخلي عميق وتوهج خفيف للنص */
+            box-shadow: inset 0 calc(var(--unit) * 4) calc(var(--unit) * 10) rgba(0,0,0,0.5),
+                        inset 0 calc(var(--unit) * -1) calc(var(--unit) * -2) calc(var(--unit) * 3) rgba(255,255,255,0.03);
+            text-shadow: 0 calc(var(--unit) * 2) calc(var(--unit) * 5) rgba(0,0,0,0.4);
+
+            position: relative;
+            overflow-x: auto; 
+            white-space: nowrap;
+            letter-spacing: calc(var(--unit) * 2);
+            min-height: calc(var(--unit) * 45);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .display::-webkit-scrollbar { height: calc(var(--unit) * 5); }
+        .display::-webkit-scrollbar-thumb { background-color: rgba(255,255,255,0.1); border-radius: calc(var(--unit) * 5); }
+
+        .keypad {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: calc(var(--unit) * 15);
+            width: 100%;
+        }
+
+        /* ===================== */
+        /* ✅ RAISED NEOMORPHIC BUTTONS */
+        /* ===================== */
+        .key {
+            position: relative;
+            background-color: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(calc(var(--unit) * 5));
+            color: #e4e4e7;
+            border: calc(var(--unit) * 1) solid rgba(255,255,255,0.02);
+            border-radius: calc(var(--unit) * 8);
+            font-size: calc(var(--unit) * 26);
+            font-weight: 800;
+            font-family: inherit;
+            height: calc(var(--unit) * 65);
+            cursor: pointer;
+            outline: none;
+            
+            /* بروز ناعم (إضاءة علوية وظل سفلي) */
+            box-shadow: calc(var(--unit) * 3) calc(var(--unit) * 4) calc(var(--unit) * 10) rgba(0,0,0,0.25),
+                        calc(var(--unit) * -1.5) calc(var(--unit) * -1.5) calc(var(--unit) * 5) rgba(255,255,255,0.04);
+            
+            /* تسريع الحركة لتناسب الكتابة السريعة في الآلة الحاسبة */
+            transition: all 0.1s ease;
+            
+            width: 100%;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .key span { position: relative; z-index: 2; }
+        
+        /* تلوين الأزرار المميزة */
+        .key.operator { color: #ff9f0a; }
+        .key.clear { color: #ef4444; }
+        .key.equals { color: #ff9f0a; } /* توحيد شكل زر اليساوي مع البلاير */
+
+        /* ===================== */
+        /* ✅ PRESSED NEOMORPHIC BUTTONS (الحفر للداخل) */
+        /* ===================== */
+        .key:active, .key.pressed {
+            transform: translateY(calc(var(--unit) * 1.5));
+            background-color: rgba(0, 0, 0, 0.08);
+            border: calc(var(--unit) * 1) solid rgba(0,0,0,0.1);
+            
+            /* ظل داخلي للحفر */
+            box-shadow: inset calc(var(--unit) * 3) calc(var(--unit) * 4) calc(var(--unit) * 8) rgba(0,0,0,0.35),
+                        inset calc(var(--unit) * -1) calc(var(--unit) * -1) calc(var(--unit) * 3) rgba(255,255,255,0.02);
+            
+            color: #38bdf8; /* توهج أزرق خفيف للأرقام عند الضغط */
+        }
+
+        /* توهج خاص للأزرار الملونة عند الضغط */
+        .key.operator:active, .key.operator.pressed,
+        .key.equals:active, .key.equals.pressed {
+            color: #ff9f0a;
+            text-shadow: 0 0 calc(var(--unit) * 10) rgba(255, 159, 10, 0.4);
+        }
+
+        .key.clear:active, .key.clear.pressed {
+            color: #ef4444;
+            text-shadow: 0 0 calc(var(--unit) * 10) rgba(239, 68, 68, 0.4);
+        }
+        
+        .key.zero { grid-column: span 2; }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <div class="display" id="display">0</div>
+        <div class="keypad">
+            <button class="key clear" onclick="clearDisplay()"><span>C</span></button>
+            <button class="key" onclick="appendOperator('(')"><span>(</span></button>
+            <button class="key" onclick="appendOperator(')')"><span>)</span></button>
+            <button class="key operator" onclick="appendOperator('/')"><span>÷</span></button>
+
+            <button class="key" onclick="appendNumber('7')"><span>7</span></button>
+            <button class="key" onclick="appendNumber('8')"><span>8</span></button>
+            <button class="key" onclick="appendNumber('9')"><span>9</span></button>
+            <button class="key operator" onclick="appendOperator('*')"><span>×</span></button>
+
+            <button class="key" onclick="appendNumber('4')"><span>4</span></button>
+            <button class="key" onclick="appendNumber('5')"><span>5</span></button>
+            <button class="key" onclick="appendNumber('6')"><span>6</span></button>
+            <button class="key operator" onclick="appendOperator('-')"><span>-</span></button>
+
+            <button class="key" onclick="appendNumber('1')"><span>1</span></button>
+            <button class="key" onclick="appendNumber('2')"><span>2</span></button>
+            <button class="key" onclick="appendNumber('3')"><span>3</span></button>
+            <button class="key operator" onclick="appendOperator('+')"><span>+</span></button>
+
+            <button class="key zero" onclick="appendNumber('0')"><span>0</span></button>
+            <button class="key" onclick="appendNumber('.')"><span>.</span></button>
+            <button class="key equals" onclick="calculate()"><span>=</span></button>
+        </div>
+    </div>
+    <script>
+        const display = document.getElementById('display');
+        let expression = '';
+        function updateScreen(content) {
+            if (content === '') { display.innerText = '0'; return; }
+            let visualText = content.replace(/\*/g, ' × ').replace(/\//g, ' ÷ ').replace(/\+/g, ' + ').replace(/\-/g, ' - ');
+            display.innerText = visualText; display.scrollLeft = display.scrollWidth;
+        }
+        function appendNumber(num) {
+            if (expression === '0' || expression === 'Error') { expression = num === '.' ? '0.' : num; } else { expression += num; }
+            updateScreen(expression);
+        }
+        function appendOperator(op) {
+            if (expression === '' || expression === 'Error') { if (op === '-') expression = '-'; else return; }
+            const lastChar = expression.slice(-1);
+            if (['+', '-', '*', '/'].includes(lastChar)) { expression = expression.slice(0, -1) + op; } else { expression += op; }
+            updateScreen(expression);
+        }
+        function clearDisplay() { expression = ''; updateScreen(''); }
+        function calculate() {
+            if (!expression) return;
+            try {
+                let result = eval(expression);
+                result = Math.round(result * 100000000) / 100000000;
+                expression = result.toString(); updateScreen(expression);
+            } catch (error) { expression = 'Error'; updateScreen(expression); }
+        }
+        document.addEventListener('keydown', (event) => {
+            const keyMap = { 'Escape': 'clear', 'Enter': 'equals', '=': 'equals', 'C': 'clear', 'c': 'clear', 'Backspace': 'backspace' };
+            let action = keyMap[event.key];
+            if (action === 'backspace') {
+                if (expression !== '' && expression !== 'Error') { expression = expression.slice(0, -1); updateScreen(expression); }
+                return;
+            }
+            let btnValue = action || event.key;
+            document.querySelectorAll('.key').forEach(btn => {
+                const spanText = btn.querySelector('span').innerText;
+                const isClear = btn.classList.contains('clear') && action === 'clear';
+                const isEquals = btn.classList.contains('equals') && action === 'equals';
+                if (spanText === btnValue || (spanText === '×' && btnValue === '*') || (spanText === '÷' && btnValue === '/') || isClear || isEquals) {
+                    btn.classList.add('pressed'); btn.click(); setTimeout(() => btn.classList.remove('pressed'), 100);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
